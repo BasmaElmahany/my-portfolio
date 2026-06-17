@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "title": "Backend Development",
+    "items": [".NET Core", "ASP.NET", ".NET Web API", "SignalR", "PHP", "RESTful APIs"]
+  },
+  {
+    "id": 2,
+    "title": "Frontend Development",
+    "items": ["Angular", "React", "TypeScript", "JavaScript", "HTML5", "CSS3", "Bootstrap", "SCSS", "Responsive Design", "RTL Layouts", "API Integration", "Dashboards", "UI/UX Implementation"]
+  },
+  {
+    "id": 3,
+    "title": "Mobile Application Development",
+    "items": ["Flutter", "Offline-first Mobile Apps", "SQLite", "API Synchronization"]
+  },
+  {
+    "id": 4,
+    "title": "Databases",
+    "items": ["SQL Server", "MySQL", "SQLite", "phpMyAdmin"]
+  },
+  {
+    "id": 5,
+    "title": "Software Development Tools & Frameworks",
+    "items": ["Entity Framework", "LINQ", "OOP", "SOLID Principles", "Design Patterns", "Clean Architecture"]
+  },
+  {
+    "id": 6,
+    "title": "Deployment & Server Management",
+    "items": ["Internal Server Deployment", "IIS Hosting", "Application Publishing", "Environment Setup", "Remote Server Access", "Troubleshooting", "VMware ESXi"]
+  },
+  {
+    "id": 7,
+    "title": "AI & Smart Systems Integration",
+    "items": ["OCR Service Integration", "Google Gemini AI Integration", "AI APIs", "Semantic Search", "Vector Embeddings", "Smart Document Search"]
+  },
+  {
+    "id": 8,
+    "title": "GIS & Government Workflow Systems",
+    "items": ["GIS-related Systems", "Workflow Automation", "Internal Government Dashboards", "Reporting Systems"]
+  },
+  {
+    "id": 9,
+    "title": "Version Control & Collaboration",
+    "items": ["Git", "GitHub"]
+  },
+  {
+    "id": 10,
+    "title": "Technical Leadership",
+    "items": ["Project Supervision", "Task Distribution", "Requirements Analysis", "Team Follow-up", "System Enhancement Planning"]
+  },
+  {
+    "id": 11,
+    "title": "Programming Languages",
+    "items": ["C", "C++", "C#", "PHP", "TypeScript", "JavaScript"]
+  },
+  {
+    "id": 12,
+    "title": "Virtualization & Server Management",
+    "items": ["VMware ESXi", "Virtual Machines", "Hosted Services", "Secure Remote Access"]
+  },
+  {
+    "id": 13,
+    "title": "CAD-CAM Programs",
+    "items": ["AutoCAD", "SolidWorks"]
+  }
+]
