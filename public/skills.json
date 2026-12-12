@@ -22,7 +22,7 @@
   {
     "id": 5,
     "title": "Software Development Tools & Frameworks",
-    "items": ["Entity Framework", "LINQ", "OOP", "SOLID Principles", "Design Patterns", "Clean Architecture"]
+    "items": ["Entity Framework", "LINQ", "OOP", "SOLID Principles", "Design Patterns", "Clean Architecture", "CQRS", "MediatR", "FluentValidation", "Repository & Unit of Work"]
   },
   {
     "id": 6,

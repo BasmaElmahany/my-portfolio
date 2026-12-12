@@ -1,487 +1,2062 @@
 [
-    {
-        "id": 1,
-        "title": "Minya Governorate Official Portal & Internal Admin Dashboard",
-        "type": "Web Application",
-        "period": "12/2025 – 02/2026",
-        "category": "Government Portal",
-        "summary": "A bilingual Arabic-English government portal for Minya Governorate that provides citizens with official news, public services, tourism information, communication channels, and complaint services.",
-        "details": "The system includes a private internal admin dashboard for authorized staff to manage website content, update service data, manage public services, and support internal workflows. It is actively maintained and continuously enhanced based on real operational needs.",
-        "features": [
-            "Bilingual Arabic-English public portal",
-            "Official news and announcements",
-            "Public services sections",
-            "Tourism information",
-            "Complaint and communication channels",
-            "Private internal admin dashboard",
-            "Content management",
-            "Service data updates",
-            "Internal workflow support"
-        ],
-        "technologies": [
-            "Angular",
-            ".NET Web API",
-            "SQL Server",
-            "Bootstrap",
-            "IIS",
-            "Internal Servers"
-        ],
-        "link": "https://minya.gov.eg/",
-        "linkLabel": "Visit Website"
+  {
+    "id": 19,
+    "title": "ERPGeneric",
+    "type": "Multi-Tenant Enterprise Resource Planning System",
+    "category": "ERP System",
+    "featured": true,
+    "summary": "A multi-tenant ERP where each tenant’s accounting and inventory data lives in its own SQL Server schema, built on Clean Architecture and CQRS.",
+    "details": "ERPGeneric is an ASP.NET Core Web API on .NET 8. Its accounting and inventory modules each have their own database context and migrations. Inventory is tied to the ledger: every warehouse, supplier and outbound voucher links to a detailed account.",
+    "features": [
+      "One SQL Server schema per tenant",
+      "CQRS with MediatR pipeline behaviors",
+      "Application layer with zero EF Core dependency",
+      "Automatic ledger accounts for warehouses and suppliers",
+      "Separate migration history per module",
+      "Validation on every command with a request DTO"
+    ],
+    "technologies": [
+      "ASP.NET Core Web API",
+      ".NET 8",
+      "C#",
+      "Entity Framework Core",
+      "SQL Server",
+      "MediatR",
+      "FluentValidation"
+    ],
+    "groups": [
+      "ERP & Finance"
+    ],
+    "stack": {
+      "frontend": [],
+      "backend": [
+        "ASP.NET Core Web API",
+        ".NET 8",
+        "C#",
+        "Entity Framework Core",
+        "SQL Server",
+        "MediatR",
+        "FluentValidation"
+      ]
     },
-    {
-        "id": 2,
-        "title": "State-Owned Land Legalization Workflow Management System",
-        "type": "Web Application",
-        "period": "12/2025 – 03/2026",
-        "category": "Government Workflow",
-        "summary": "An internal government workflow system for managing state-owned land legalization transactions across field inspection, surveying, review, technical office, GIS processing, and final upload stages.",
-        "details": "The system connects governorate departments, city centers, field inspection teams, surveying teams, technical review offices, and GIS units through a complete multi-stage digital workflow. It supports image uploads, survey file uploads, rejection messages, stage tracking, bulk file processing, Excel-based closure, transaction reopening, and custom operational reports. The system is actively maintained and continuously enhanced based on real operational needs.",
-        "features": [
-            "Multi-stage transaction workflow",
-            "Field inspection stage",
-            "Surveying stage",
-            "Technical office and GIS processing",
-            "Image uploads",
-            "Survey file uploads",
-            "Rejection and correction cycle",
-            "Internal messages between stages",
-            "Stage tracking",
-            "Bulk file processing",
-            "Excel-based transaction closure",
-            "Transaction reopening",
-            "Custom operational reports",
-            "Continuous system updates"
-        ],
-        "technologies": [
-            "Angular",
-            ".NET Web API",
-            "SQL Server",
-            "REST APIs",
-            "IIS",
-            "Internal Servers"
+    "problem": "Many tenants share one ERP, but their data must stay apart, and stock records must never lose their link to the ledger.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Client request",
+        "note": "Optional schemaName"
+      },
+      {
+        "kind": "backend",
+        "label": "Thin controller",
+        "note": "IMediator"
+      },
+      {
+        "kind": "rule",
+        "label": "Pipeline",
+        "note": "Validation, transaction"
+      },
+      {
+        "kind": "backend",
+        "label": "Handler",
+        "note": "No EF Core"
+      },
+      {
+        "kind": "data",
+        "label": "Tenant schema",
+        "note": "tenant_ab9c2a"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Clean Architecture layers",
+        "table": {
+          "head": [
+            "Layer",
+            "Holds",
+            "Boundary"
+          ],
+          "rows": [
+            [
+              "`ERPGeneric.Domain`",
+              "Entities and enums",
+              "No dependency on Infrastructure or EF Core"
+            ],
+            [
+              "`ERPGeneric.Application`",
+              "Commands, queries, handlers, validators",
+              "Never references `Microsoft.EntityFrameworkCore`"
+            ],
+            [
+              "`ERPGeneric.Infrastructure`",
+              "DbContexts, migrations and runners, repositories, Unit of Work, file and external services",
+              "The only layer that implements data access"
+            ],
+            [
+              "`ERPGeneric.API`",
+              "Thin controllers",
+              "Delegates business logic to `IMediator`"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Patterns",
+        "points": [
+          "CQRS through MediatR.",
+          "Two global pipeline behaviors: `ValidationBehavior` and `TransactionBehavior`.",
+          "Repository and Unit of Work.",
+          "FluentValidation for command rules."
         ]
-    },
-    {
-        "id": 3,
-        "title": "State-Owned Land Field Operations Mobile Application",
-        "type": "Mobile Application",
-        "period": "12/2025 – 01/2026",
-        "category": "Mobile Application",
-        "summary": "A Flutter mobile application for field operations in the State-Owned Land Legalization System, enabling field teams to upload transaction photos and surveying teams to upload required files.",
-        "details": "The application supports field work by allowing users to upload photos and survey files directly from mobile devices. It supports offline mode using SQLite local storage and automatically synchronizes data with the central system when internet connectivity is restored.",
-        "features": [
-            "Flutter mobile application",
-            "Field transaction photo uploads",
-            "Survey file uploads",
-            "Offline-first workflow",
-            "SQLite local database",
-            "Automatic synchronization",
-            "Connection with central system",
-            "Field operation support"
-        ],
-        "technologies": [
-            "Flutter",
-            "SQLite",
-            ".NET Web API",
-            "REST APIs",
-            "Offline Sync"
+      },
+      {
+        "title": "Data access from the Application layer",
+        "points": [
+          "Only through `IInventoryRepository<T>`, `IAccountingRepository<T>`, `IInventoryUnitOfWork` and `IAccountingUnitOfWork`.",
+          "Filters are passed as `Expression<Func<T, bool>>`.",
+          "Sorting, includes and paging go through `GetPagedAsync` and `GetPagedIncludeAsync`."
         ]
-    },
-    {
-        "id": 4,
-        "title": "AI-Based Vehicle Fuel Consumption & Cost Verification",
-        "type": "Mobile Application",
-        "period": "01/2026 – 01/2026",
-        "category": "AI Mobile App",
-        "summary": "An AI-powered mobile application for calculating vehicle fuel consumption and verifying refueling cost accuracy.",
-        "details": "The application captures odometer and fuel pump images, analyzes them using Google Gemini AI services, retrieves the latest fuel prices through an API, calculates the expected payment, compares it with the actual paid amount, and provides admin charts for fuel usage, cost tracking, and vehicle performance analysis.",
-        "features": [
-            "Odometer image capture before and after trips",
-            "Fuel pump image capture",
-            "Google Gemini AI service integration",
-            "Fuel price API integration",
-            "Expected payment calculation",
-            "Actual payment comparison",
-            "Fuel consumption rate calculation",
-            "Admin charts and analytics",
-            "Vehicle performance analysis"
-        ],
-        "technologies": [
-            "Flutter",
-            "Google Gemini AI",
-            "Google Cloud Console",
-            "REST APIs",
-            "Charts"
+      },
+      {
+        "title": "Schema per tenant",
+        "points": [
+          "Each tenant has its own SQL Server schema, such as `tenant_ab9c2a`.",
+          "Shared and master metadata stays in `dbo`.",
+          "Tenant-scoped endpoints accept `[FromQuery] string? schemaName = null` and pass it to the command or query."
         ]
-    },
-    {
-        "id": 5,
-        "title": "Governorate ERP Financial Management System",
-        "type": "Web Application",
-        "period": "10/2025 – 12/2026",
-        "category": "ERP System",
-        "summary": "An internal ERP financial management system for Minya Governorate used to manage all governorate projects, including project accounts, general ledger, transactions, and real-time budget tracking.",
-        "details": "The system calculates instant budgets for each project and the overall budget for all projects. It includes dashboards and charts for trial balance, total accounts, available cash, and overall financial performance to support financial monitoring and decision-making.",
-        "features": [
-            "Project-based accounting",
-            "General ledger records",
-            "Financial transactions management",
-            "Real-time budget tracking per project",
-            "Overall budget tracking for all projects",
-            "Trial balance charts",
-            "Total accounts analytics",
-            "Available cash monitoring",
-            "Financial dashboards",
-            "Decision-support reports"
-        ],
-        "technologies": [
-            "Angular",
-            ".NET Web API",
-            "SQL Server",
-            "Charts",
-            "Dashboards",
-            "REST APIs"
+      },
+      {
+        "title": "Unit of Work",
+        "points": [
+          "`schemaName` is passed to `Repository<T>(schemaName)`.",
+          "Per-request contexts are tracked in `_trackedContexts`.",
+          "`SaveChangesAsync(cancellationToken)` and `BeginTransactionAsync(cancellationToken)` act on the active schema context.",
+          "Repositories are never cached in static or concurrent dictionaries across contexts."
         ]
-    },
-    {
-        "id": 6,
-        "title": "MAGIC Official Website",
-        "type": "Web Application",
-        "period": "11/2025 – 11/2025",
-        "category": "React Website",
-        "summary": "A React-based official website for MAGIC, the Advanced GeoSpatial Intelligence Complex of Minya Governorate.",
-        "details": "The website presents the center’s identity, services, contact information, and public-facing content through a modern responsive interface. It supports the digital presence of the Advanced GeoSpatial Intelligence Complex.",
-        "features": [
-            "React-based public website",
-            "Modern responsive interface",
-            "Center identity presentation",
-            "Services section",
-            "Contact information",
-            "Public-facing content",
-            "Government digital presence"
+      },
+      {
+        "title": "Migrations per module",
+        "table": {
+          "head": [
+            "Module",
+            "Context",
+            "Template schema",
+            "History table"
+          ],
+          "rows": [
+            [
+              "Accounting",
+              "`AccountingTenantDbContext`",
+              "`accounting_migration_template`",
+              "`__EFMigrationsHistory`"
+            ],
+            [
+              "Inventory",
+              "`InventoryTenantDbContext`",
+              "`inventory_migration_template`",
+              "`__EFMigrationsHistory_Inventory`"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Eight core inventory tables",
+        "tags": [
+          "WarehouseTypes",
+          "Warehouses",
+          "ProductCategories",
+          "Products",
+          "WarehouseStocks",
+          "Suppliers",
+          "InventoryTransactions",
+          "InventoryTransactionItems"
         ],
-        "technologies": [
-            "React",
-            "JavaScript",
-            "HTML5",
-            "CSS3",
-            "Responsive Design"
-        ],
-        "link": "https://magic.minya.gov.eg/",
-        "linkLabel": "Visit Website"
-    },
-    {
-        "id": 7,
-        "title": "Meniastic",
-        "type": "Web Application",
-        "period": "10/2025 – 10/2025",
-        "category": "Tourism Platform",
-        "summary": "A bilingual Arabic-English smart guide to Minya city’s landmarks, hotels, restaurants, and services.",
-        "details": "The platform helps visitors explore Minya through a simple interface, quick search, ratings, photos, prices, and an AI assistant for personalized itineraries.",
-        "features": [
-            "Bilingual Arabic-English interface",
-            "Landmarks guide",
-            "Hotels and restaurants sections",
-            "Services directory",
-            "Quick search",
-            "Ratings and photos",
-            "Prices display",
-            "AI assistant for itineraries"
-        ],
-        "technologies": [
-            "Angular",
-            "TypeScript",
-            "Bootstrap",
-            "REST APIs",
-            "AI Assistant"
+        "text": "There is no `InventorySettings` table. Accounting links are mandatory on each entity or transaction instead."
+      },
+      {
+        "title": "Code standards",
+        "points": [
+          "`#region` blocks across DTOs, commands, queries, handlers, validators, repositories, Unit of Work and controllers.",
+          "Arabic XML summary comments, with inline step comments for business rules, validations and accounting side effects."
         ]
-    },
-    {
-        "id": 8,
-        "title": "Sight Paints",
-        "type": "Admin Dashboard / Web Application",
-        "period": "08/2025 – 10/2025",
-        "category": "Business Dashboard",
-        "summary": "An admin dashboard for a Saudi-based premium paint manufacturer offering interior and exterior coatings, full design services, and a 10-year painting guarantee.",
-        "details": "The dashboard and website were built as part of a team project. My role focused on UI development, API integration, and component-based architecture using Angular and PrimeNG.",
-        "features": [
-            "Admin dashboard",
-            "Product management",
-            "Category management",
-            "Branch management",
-            "Invoice management",
-            "Website content management",
-            "API integration",
-            "Component-based UI architecture"
-        ],
-        "technologies": [
-            "Angular",
-            "PrimeNG",
-            "TypeScript",
-            "REST APIs",
-            "SCSS"
+      }
+    ],
+    "frontend": [
+      {
+        "title": "What a screen can do with each entity",
+        "text": "This case study covers the Web API. These are the parts of its contract that a user interface builds on.",
+        "table": {
+          "head": [
+            "Endpoint",
+            "Screen action"
+          ],
+          "rows": [
+            [
+              "`GET`",
+              "Paged list with search and filters"
+            ],
+            [
+              "`GET {id:guid}`",
+              "Open one record"
+            ],
+            [
+              "`POST`",
+              "Create"
+            ],
+            [
+              "`PUT update/{id:guid}`",
+              "Edit"
+            ],
+            [
+              "`PATCH toggle-active/{id:guid}`",
+              "Activate or deactivate, for entities with `IsActive`"
+            ],
+            [
+              "`DELETE delete/{id:guid}`",
+              "Delete, after referential integrity checks"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "One response shape",
+        "points": [
+          "Every response is an `ApiResponse<T>` with `Success`, `Data`, `Message` and `Code`.",
+          "`Message` is in Arabic, so a screen can show it directly.",
+          "Controllers return `StatusCode(result.Code, result)`, so the HTTP status matches the body."
         ]
-    },
-    {
-        "id": 9,
-        "title": "IT Assets Management System",
-        "type": "Web Application",
-        "period": "08/2025 – 09/2025",
-        "category": "Admin System",
-        "summary": "A comprehensive system for managing and tracking technical assets.",
-        "details": "The system enables device registration, classification, ordering, allocation, transportation, and maintenance scheduling, with periodic alerts to enhance asset performance and reduce breakdowns.",
-        "features": [
-            "Device registration",
-            "Asset classification",
-            "Ordering management",
-            "Asset allocation tracking",
-            "Transportation tracking",
-            "Maintenance scheduling",
-            "Periodic alerts",
-            "Asset reports"
-        ],
-        "technologies": [
-            "Angular",
-            ".NET Web API",
-            "SQL Server",
-            "REST APIs"
+      },
+      {
+        "title": "Status codes to handle",
+        "table": {
+          "head": [
+            "Code",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "`200`",
+              "OK"
+            ],
+            [
+              "`201`",
+              "Created"
+            ],
+            [
+              "`400`",
+              "Bad request"
+            ],
+            [
+              "`404`",
+              "Not found"
+            ],
+            [
+              "`409`",
+              "Conflict"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Choosing a tenant",
+        "points": [
+          "A SuperAdmin token carries no tenant, so the client sends `schemaName` with tenant-scoped requests."
         ]
-    },
-    {
-        "id": 10,
-        "title": "MAGIC Archiving System",
-        "type": "Web Application",
-        "period": "05/2025 – 05/2025",
-        "category": "Archiving System",
-        "summary": "An integrated electronic archiving system designed to store and organize documents.",
-        "details": "The system supports file uploads, displays surveying and building data, and manages decisions, projects, correspondence, invoices, and other administrative records.",
-        "features": [
-            "Electronic document archiving",
-            "File uploads",
-            "Surveying data display",
-            "Building data display",
-            "Administrative decisions management",
-            "Projects records",
-            "Correspondence records",
-            "Invoices management"
-        ],
-        "technologies": [
-            "Angular",
-            ".NET Web API",
-            "SQL Server",
-            "File Uploads",
-            "REST APIs"
+      }
+    ],
+    "rules": [
+      {
+        "title": "Mandatory ledger links",
+        "table": {
+          "head": [
+            "Field",
+            "Links to",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "`Warehouse.InventoryAccountId`",
+              "`DetailedAccount.Id`",
+              "Child of \"مخزون\" or \"المخزون\" in `ChartOFAccounts`"
+            ],
+            [
+              "`Supplier.PayableAccountId`",
+              "`DetailedAccount.Id`",
+              "Child of \"الموردين\" or \"موردين\" in `ChartOFAccounts`"
+            ],
+            [
+              "`InventoryTransaction.ExpenseOrCogsAccountId`",
+              "`DetailedAccount.Id`",
+              "Required for outbound and issue vouchers"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Account lifecycle",
+        "points": [
+          "Creating a warehouse finds the parent account, generates the next `AccountCode`, and creates both the `ChartOFAccounts` and `DetailedAccount` records.",
+          "If warehouse creation fails, the new accounts are cleaned up.",
+          "Renaming a warehouse updates `ChartOFAccounts.AccountName`.",
+          "Deleting a warehouse removes its linked accounts only when they have no journal lines.",
+          "Suppliers follow the same pattern under \"الموردين\"."
         ]
-    },
-    {
-        "id": 11,
-        "title": "Automated Applicant Testing System",
-        "type": "Web Application",
-        "period": "05/2025 – 05/2025",
-        "category": "Testing System",
-        "summary": "A web platform for automated applicant testing with dynamic test flow and result evaluation.",
-        "details": "The platform streamlines job applications by managing applicant tests, dynamic question flow, automated result evaluation, and result tracking.",
-        "features": [
-            "Applicant test management",
-            "Dynamic test flow",
-            "Automatic result evaluation",
-            "Result tracking",
-            "Admin dashboard",
-            "Application process support"
-        ],
-        "technologies": [
-            "Angular",
-            ".NET Web API",
-            "SQL Server",
-            "REST APIs"
+      },
+      {
+        "title": "Tenant safety",
+        "points": [
+          "SuperAdmin tokens have an empty `TenantSchema` claim.",
+          "`TenantContext.SchemaName` throws `InvalidOperationException` when the token has no tenant.",
+          "Handlers therefore use `request.SchemaName` when it is provided, and never read the tenant context without a fallback check."
         ]
-    },
-    {
-        "id": 12,
-        "title": "Archive System",
-        "type": "Web Application",
-        "period": "01/2025 – 01/2025",
-        "category": "Archiving System",
-        "summary": "An integrated electronic archiving system for storing and organizing documents for Minya Governorate.",
-        "details": "The system enables file uploads, viewing of surveying and building data, and management of decisions, projects, correspondence, invoices, and administrative services.",
-        "features": [
-            "Document archiving",
-            "File uploads",
-            "Surveying data management",
-            "Building data management",
-            "Decisions management",
-            "Projects management",
-            "Correspondence management",
-            "Invoices management",
-            "Administrative services support"
-        ],
-        "technologies": [
-            "Angular",
-            ".NET Web API",
-            "SQL Server",
-            "REST APIs"
+      },
+      {
+        "title": "Validation",
+        "points": [
+          "Every command with a request DTO has an `AbstractValidator<T>`.",
+          "It checks command properties such as `SchemaName` and `Id`.",
+          "Nested DTOs are checked with `SetValidator`."
         ]
-    },
-    {
-        "id": 13,
-        "title": "Shousha Poultry Stations ERP",
-        "type": "ERP System / Web Application",
-        "period": "12/2024 – 12/2024",
-        "category": "ERP System",
-        "summary": "A system for managing poultry station revenue, daily egg distribution, production, sales, requests, and employee records.",
-        "details": "The system manages core poultry station operations including income, production tracking, sales processes, medicine stock and usage, payments, and employee records.",
-        "features": [
-            "Revenue management",
-            "Daily egg distribution tracking",
-            "Production tracking",
-            "Sales tracking",
-            "Requests management",
-            "Medicine stock and usage",
-            "Payments management",
-            "Employee records"
-        ],
-        "technologies": [
-            "ASP.NET",
-            "SQL Server",
-            "Bootstrap",
-            "JavaScript",
-            "REST APIs"
+      },
+      {
+        "title": "Migration safeguards",
+        "points": [
+          "`ReplaceTemplateSchema` replaces both the template schema and null or empty schemas with the tenant schema.",
+          "Foreign keys set `principalSchema` explicitly and use `ReferentialAction.Restrict`. Cross-entity keys never cascade.",
+          "Dependent indexes are dropped before a non-nullable foreign key column is altered, then recreated. This prevents SQL Server Error 5074."
         ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "AI-Powered Electronic Archiving & Smart Search System",
+    "type": "Web Application",
+    "period": "04/2026 – 05/2026",
+    "category": "AI Integration",
+    "summary": "An internal archiving system for the Governor’s Office that digitizes official documents by integrating OCR and AI services.",
+    "details": "The system extracts data from scanned papers, auto-fills required fields, converts document text into vector embeddings, and provides smart Arabic semantic search to retrieve the most relevant results. My role focused on integrating OCR and AI services, connecting smart search APIs, implementing document scanning and auto-fill workflows, and building the UI for document management and search results.",
+    "features": [
+      "Document scanning workflow",
+      "OCR service integration",
+      "AI service integration",
+      "Auto-fill extracted document data",
+      "Text chunking",
+      "Vector embeddings",
+      "Arabic semantic search",
+      "Top matching results retrieval",
+      "Document management UI",
+      "Search results interface"
+    ],
+    "technologies": [
+      "Angular",
+      ".NET Web API",
+      "SQL Server",
+      "OCR Integration",
+      "AI APIs",
+      "Vector Embeddings",
+      "Semantic Search"
+    ],
+    "groups": [
+      "AI-Integrated",
+      "Government",
+      "Admin & Archiving"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular"
+      ],
+      "backend": [
+        ".NET Web API",
+        "SQL Server",
+        "OCR Integration",
+        "AI APIs",
+        "Vector Embeddings",
+        "Semantic Search"
+      ]
     },
-    {
-        "id": 14,
-        "title": "Lilynight",
-        "type": "Multi Vendor Web Application",
-        "period": "09/2024 – 10/2024",
-        "category": "Freelance Project",
-        "summary": "A full event planning platform using ASP.NET Core MVC and Angular 18.",
-        "details": "The platform supports multi-vendor event planning with authentication, payment integration, email services, and vendor/customer workflows.",
-        "features": [
-            "Multi-vendor event planning",
-            "ASP.NET Core MVC backend",
-            "Angular frontend",
-            "SignalR integration",
-            "JWT authentication",
-            "SendGrid email integration",
-            "PayPal payment integration",
-            "Bootstrap 5 UI"
-        ],
-        "technologies": [
-            "ASP.NET Core MVC",
-            "Angular 18",
-            "SignalR",
-            "JWT",
-            "SendGrid",
-            "PayPal",
-            "Bootstrap 5"
-        ],
-        "link": "https://lilynight.vercel.app/",
-        "linkLabel": "Visit Website"
-    },
-    {
-        "id": 15,
-        "title": "Trixx Café",
-        "type": "Desktop Application",
-        "period": "08/2024 – 08/2024",
-        "category": "Desktop Application",
-        "summary": "A C#.NET desktop application with admin and cashier roles for managing café operations.",
-        "details": "The application manages cashiers, workers, products, orders, payments, and wage calculations for café operations.",
-        "features": [
-            "Admin role",
-            "Cashier role",
-            "Workers management",
-            "Products management",
-            "Orders management",
-            "Payments tracking",
-            "Wage calculations"
-        ],
-        "technologies": [
-            "C#.NET",
-            "SQL Server",
-            "Desktop Application"
+    "problem": "Official paper documents are hard to find again. The system turns them into searchable records for the Governor’s Office.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Scan",
+        "note": "Paper document"
+      },
+      {
+        "kind": "service",
+        "label": "OCR",
+        "note": "Extracts the data"
+      },
+      {
+        "kind": "rule",
+        "label": "Chunk and embed",
+        "note": "Vector embeddings"
+      },
+      {
+        "kind": "data",
+        "label": "Archive",
+        "note": "Searchable records"
+      },
+      {
+        "kind": "frontend",
+        "label": "Arabic search",
+        "note": "Top matches"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Document processing",
+        "points": [
+          "OCR extracts data from scanned papers.",
+          "Text is chunked and converted into vector embeddings."
         ]
-    },
-    {
-        "id": 16,
-        "title": "ElTanour Restaurant Management System",
-        "type": "Web Application",
-        "period": "04/2024 – 04/2024",
-        "category": "Freelance Project",
-        "summary": "A restaurant management system built using Bootstrap, PHP, HTML, JavaScript, and MySQL.",
-        "details": "The system supports online ordering, reservations, sales tracking, and a full admin dashboard for restaurant operations.",
-        "features": [
-            "Online ordering",
-            "Reservations management",
-            "Sales tracking",
-            "Admin dashboard",
-            "Menu management",
-            "Restaurant workflow support"
-        ],
-        "technologies": [
-            "PHP",
-            "MySQL",
-            "Bootstrap",
-            "HTML",
-            "JavaScript"
+      },
+      {
+        "title": "Search",
+        "points": [
+          "Smart search APIs return the most relevant matches.",
+          ".NET Web API and SQL Server."
         ]
-    },
-    {
-        "id": 17,
-        "title": "Roads and Parking Mobile Application",
-        "type": "Mobile Application",
-        "period": "03/2025",
-        "category": "Mobile Application",
-        "summary": "A mobile application designed for the Roads and Parking Improvement Department to manage receipts and violations.",
-        "details": "The system includes a Flutter frontend, ASP.NET API backend, MVC Core Bootstrap dashboard, JWT authentication, Entity Framework Core, and Honeywell printer integration.",
-        "features": [
-            "Receipts management",
-            "Violations management",
-            "Flutter frontend",
-            "Admin dashboard",
-            "JWT authentication",
-            "Honeywell printer integration",
-            "API integration",
-            "Entity Framework Core"
-        ],
-        "technologies": [
-            "Flutter",
-            "ASP.NET API",
-            "MVC Core",
-            "Bootstrap",
-            "Entity Framework Core",
-            "JWT",
-            "Honeywell Printer"
+      }
+    ],
+    "frontend": [
+      {
+        "title": "My role",
+        "points": [
+          "Document scanning and auto-fill workflows.",
+          "Document management screens.",
+          "Search results interface.",
+          "Integration of the OCR, AI and search APIs."
         ]
-    },
-    {
-        "id": 18,
-        "title": "AI-Powered Electronic Archiving & Smart Search System",
-        "type": "Web Application",
-        "period": "04/2026 – 05/2026",
-        "category": "AI Integration",
-        "summary": "An internal archiving system for the Governor’s Office that digitizes official documents by integrating OCR and AI services.",
-        "details": "The system extracts data from scanned papers, auto-fills required fields, converts document text into vector embeddings, and provides smart Arabic semantic search to retrieve the most relevant results. My role focused on integrating OCR and AI services, connecting smart search APIs, implementing document scanning and auto-fill workflows, and building the UI for document management and search results.",
-        "features": [
-            "Document scanning workflow",
-            "OCR service integration",
-            "AI service integration",
-            "Auto-fill extracted document data",
-            "Text chunking",
-            "Vector embeddings",
-            "Arabic semantic search",
-            "Top matching results retrieval",
-            "Document management UI",
-            "Search results interface"
-        ],
-        "technologies": [
-            "Angular",
-            ".NET Web API",
-            "SQL Server",
-            "OCR Integration",
-            "AI APIs",
-            "Vector Embeddings",
-            "Semantic Search"
+      }
+    ],
+    "rules": [
+      {
+        "title": "Processing rules",
+        "points": [
+          "Extracted data fills the required fields automatically.",
+          "Arabic search works by meaning, through embeddings.",
+          "Results are limited to the top matches."
         ]
-    }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "AI-Based Vehicle Fuel Consumption & Cost Verification",
+    "type": "Mobile Application",
+    "period": "01/2026 – 01/2026",
+    "category": "AI Mobile App",
+    "summary": "An AI-powered mobile application for calculating vehicle fuel consumption and verifying refueling cost accuracy.",
+    "details": "The application captures odometer and fuel pump images, analyzes them using Google Gemini AI services, retrieves the latest fuel prices through an API, calculates the expected payment, compares it with the actual paid amount, and provides admin charts for fuel usage, cost tracking, and vehicle performance analysis.",
+    "features": [
+      "Odometer image capture before and after trips",
+      "Fuel pump image capture",
+      "Google Gemini AI service integration",
+      "Fuel price API integration",
+      "Expected payment calculation",
+      "Actual payment comparison",
+      "Fuel consumption rate calculation",
+      "Admin charts and analytics",
+      "Vehicle performance analysis"
+    ],
+    "technologies": [
+      "Flutter",
+      "Google Gemini AI",
+      "Google Cloud Console",
+      "REST APIs",
+      "Charts"
+    ],
+    "groups": [
+      "AI-Integrated",
+      "Mobile & Desktop"
+    ],
+    "stack": {
+      "frontend": [
+        "Flutter",
+        "Charts"
+      ],
+      "backend": [
+        "Google Gemini AI",
+        "Google Cloud Console",
+        "REST APIs"
+      ]
+    },
+    "problem": "Refueling costs are hard to verify by hand. The app checks what was paid against what the trip and pump readings say.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Capture",
+        "note": "Odometer and pump"
+      },
+      {
+        "kind": "service",
+        "label": "Gemini AI",
+        "note": "Reads the images"
+      },
+      {
+        "kind": "service",
+        "label": "Fuel price API",
+        "note": "Latest prices"
+      },
+      {
+        "kind": "rule",
+        "label": "Cost check",
+        "note": "Expected vs paid"
+      },
+      {
+        "kind": "frontend",
+        "label": "Admin charts",
+        "note": "Usage and cost"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Services",
+        "points": [
+          "Google Gemini AI analyzes odometer and fuel pump images.",
+          "A price API supplies the latest fuel prices."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Driver flow",
+        "points": [
+          "Odometer photo before and after the trip.",
+          "Fuel pump photo capture."
+        ]
+      },
+      {
+        "title": "Admin view",
+        "points": [
+          "Charts for fuel usage, cost tracking and vehicle performance."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Verification",
+        "points": [
+          "Fuel consumption rate is calculated from the captured readings.",
+          "Expected payment is calculated with the latest fuel price.",
+          "Expected payment is compared with the amount actually paid."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "title": "Minya Governorate Official Portal & Internal Admin Dashboard",
+    "type": "Web Application",
+    "period": "12/2025 – 02/2026",
+    "category": "Government Portal",
+    "summary": "A bilingual Arabic-English government portal for Minya Governorate that provides citizens with official news, public services, tourism information, communication channels, and complaint services.",
+    "details": "The system includes a private internal admin dashboard for authorized staff to manage website content, update service data, manage public services, and support internal workflows. It is actively maintained and continuously enhanced based on real operational needs.",
+    "features": [
+      "Bilingual Arabic-English public portal",
+      "Official news and announcements",
+      "Public services sections",
+      "Tourism information",
+      "Complaint and communication channels",
+      "Private internal admin dashboard",
+      "Content management",
+      "Service data updates",
+      "Internal workflow support"
+    ],
+    "technologies": [
+      "Angular",
+      ".NET Web API",
+      "SQL Server",
+      "Bootstrap",
+      "IIS",
+      "Internal Servers"
+    ],
+    "link": "https://minya.gov.eg/",
+    "linkLabel": "Visit Website",
+    "groups": [
+      "Government",
+      "Public & Freelance"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular",
+        "Bootstrap"
+      ],
+      "backend": [
+        ".NET Web API",
+        "SQL Server",
+        "IIS",
+        "Internal Servers"
+      ]
+    },
+    "problem": "Citizens need one official place for governorate news, services and complaints, and staff need to keep it current themselves.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Public portal",
+        "note": "Arabic and English"
+      },
+      {
+        "kind": "frontend",
+        "label": "Admin dashboard",
+        "note": "Authorized staff"
+      },
+      {
+        "kind": "backend",
+        "label": ".NET Web API",
+        "note": "Content and services"
+      },
+      {
+        "kind": "data",
+        "label": "SQL Server",
+        "note": "Internal servers, IIS"
+      }
+    ],
+    "backend": [
+      {
+        "title": "API and data",
+        "points": [
+          ".NET Web API backed by SQL Server.",
+          "Serves public content and the internal admin dashboard.",
+          "Hosted on IIS on internal servers."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Public portal",
+        "points": [
+          "Bilingual Arabic-English interface.",
+          "News and announcements, public services and tourism sections.",
+          "Complaint and communication channels."
+        ]
+      },
+      {
+        "title": "Admin dashboard",
+        "points": [
+          "Content management for website sections.",
+          "Screens for updating service data."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Access and upkeep",
+        "points": [
+          "The admin dashboard is private and limited to authorized staff.",
+          "Public content and service data are changed through the dashboard."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "State-Owned Land Legalization Workflow Management System",
+    "type": "Web Application",
+    "period": "12/2025 – 03/2026",
+    "category": "Government Workflow",
+    "summary": "An internal government workflow system for managing state-owned land legalization transactions across field inspection, surveying, review, technical office, GIS processing, and final upload stages.",
+    "details": "The system connects governorate departments, city centers, field inspection teams, surveying teams, technical review offices, and GIS units through a complete multi-stage digital workflow. It supports image uploads, survey file uploads, rejection messages, stage tracking, bulk file processing, Excel-based closure, transaction reopening, and custom operational reports. The system is actively maintained and continuously enhanced based on real operational needs.",
+    "features": [
+      "Multi-stage transaction workflow",
+      "Field inspection stage",
+      "Surveying stage",
+      "Technical office and GIS processing",
+      "Image uploads",
+      "Survey file uploads",
+      "Rejection and correction cycle",
+      "Internal messages between stages",
+      "Stage tracking",
+      "Bulk file processing",
+      "Excel-based transaction closure",
+      "Transaction reopening",
+      "Custom operational reports",
+      "Continuous system updates"
+    ],
+    "technologies": [
+      "Angular",
+      ".NET Web API",
+      "SQL Server",
+      "REST APIs",
+      "IIS",
+      "Internal Servers"
+    ],
+    "groups": [
+      "Government",
+      "Admin & Archiving"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular"
+      ],
+      "backend": [
+        ".NET Web API",
+        "SQL Server",
+        "REST APIs",
+        "IIS",
+        "Internal Servers"
+      ]
+    },
+    "problem": "A land legalization transaction passes through field, surveying, review, technical office and GIS teams. Each hand-off has to be tracked in one place.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Field inspection",
+        "note": "Photos"
+      },
+      {
+        "kind": "frontend",
+        "label": "Surveying",
+        "note": "Survey files"
+      },
+      {
+        "kind": "rule",
+        "label": "Technical review",
+        "note": "Accept or reject"
+      },
+      {
+        "kind": "backend",
+        "label": "GIS processing",
+        "note": "Bulk files"
+      },
+      {
+        "kind": "data",
+        "label": "Final upload",
+        "note": "Excel-based closure"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Workflow API",
+        "points": [
+          ".NET Web API and SQL Server behind a multi-stage workflow.",
+          "Accepts image and survey file uploads.",
+          "Processes files in bulk.",
+          "Closes transactions from Excel files."
+        ]
+      },
+      {
+        "title": "Hosting",
+        "points": [
+          "Deployed on IIS on internal servers."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Angular workspace",
+        "points": [
+          "Stage tracking for each transaction.",
+          "Internal messages between stages.",
+          "Custom operational reports."
+        ]
+      },
+      {
+        "title": "Who uses it",
+        "points": [
+          "Governorate departments and city centers.",
+          "Field inspection, surveying, technical review and GIS teams."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Stage rules",
+        "points": [
+          "A transaction moves through field inspection, surveying, review, technical office, GIS processing and final upload.",
+          "A rejected transaction carries a rejection message and enters a correction cycle.",
+          "A closed transaction can be reopened."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "State-Owned Land Field Operations Mobile Application",
+    "type": "Mobile Application",
+    "period": "12/2025 – 01/2026",
+    "category": "Mobile Application",
+    "summary": "A Flutter mobile application for field operations in the State-Owned Land Legalization System, enabling field teams to upload transaction photos and surveying teams to upload required files.",
+    "details": "The application supports field work by allowing users to upload photos and survey files directly from mobile devices. It supports offline mode using SQLite local storage and automatically synchronizes data with the central system when internet connectivity is restored.",
+    "features": [
+      "Flutter mobile application",
+      "Field transaction photo uploads",
+      "Survey file uploads",
+      "Offline-first workflow",
+      "SQLite local database",
+      "Automatic synchronization",
+      "Connection with central system",
+      "Field operation support"
+    ],
+    "technologies": [
+      "Flutter",
+      "SQLite",
+      ".NET Web API",
+      "REST APIs",
+      "Offline Sync"
+    ],
+    "groups": [
+      "Government",
+      "Mobile & Desktop"
+    ],
+    "stack": {
+      "frontend": [
+        "Flutter",
+        "SQLite",
+        "Offline Sync"
+      ],
+      "backend": [
+        ".NET Web API",
+        "REST APIs"
+      ]
+    },
+    "problem": "Field and surveying teams have to submit photos and files from sites where the connection can drop.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Flutter app",
+        "note": "Photos and files"
+      },
+      {
+        "kind": "data",
+        "label": "SQLite",
+        "note": "Stored on device"
+      },
+      {
+        "kind": "rule",
+        "label": "Auto sync",
+        "note": "When back online"
+      },
+      {
+        "kind": "backend",
+        "label": ".NET Web API",
+        "note": "Central system"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Central system",
+        "points": [
+          "Connects to the State-Owned Land Legalization System through REST APIs.",
+          "Receives transaction photos and survey files."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Mobile app",
+        "points": [
+          "Built with Flutter for field work.",
+          "Photo upload for field teams.",
+          "File upload for surveying teams."
+        ]
+      },
+      {
+        "title": "Offline support",
+        "points": [
+          "SQLite holds data on the device while offline."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Offline rules",
+        "points": [
+          "Work saved offline stays in local storage until a connection returns.",
+          "Synchronization with the central system then runs automatically."
+        ]
+      },
+      {
+        "title": "Who uploads what",
+        "points": [
+          "Field teams upload transaction photos.",
+          "Surveying teams upload the required survey files."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "MAGIC Official Website",
+    "type": "Web Application",
+    "period": "11/2025 – 11/2025",
+    "category": "React Website",
+    "summary": "A React-based official website for MAGIC, the Advanced GeoSpatial Intelligence Complex of Minya Governorate.",
+    "details": "The website presents the center’s identity, services, contact information, and public-facing content through a modern responsive interface. It supports the digital presence of the Advanced GeoSpatial Intelligence Complex.",
+    "features": [
+      "React-based public website",
+      "Modern responsive interface",
+      "Center identity presentation",
+      "Services section",
+      "Contact information",
+      "Public-facing content",
+      "Government digital presence"
+    ],
+    "technologies": [
+      "React",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Responsive Design"
+    ],
+    "link": "https://magic.minya.gov.eg/",
+    "linkLabel": "Visit Website",
+    "groups": [
+      "Government",
+      "Public & Freelance"
+    ],
+    "stack": {
+      "frontend": [
+        "React",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Responsive Design"
+      ],
+      "backend": []
+    },
+    "problem": "The Advanced GeoSpatial Intelligence Complex needed a public website for its identity and services.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "React website",
+        "note": "Responsive pages"
+      },
+      {
+        "kind": "frontend",
+        "label": "Public content",
+        "note": "Identity, services, contact"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Frontend project",
+        "points": [
+          "This is a React website. No separate backend is part of this entry."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Website",
+        "points": [
+          "React, JavaScript, HTML5 and CSS3.",
+          "Modern responsive interface."
+        ]
+      },
+      {
+        "title": "Content",
+        "points": [
+          "Center identity, services and contact information."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Scope",
+        "points": [
+          "A presentation website for public-facing content, without transactional rules."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Governorate ERP Financial Management System",
+    "type": "Web Application",
+    "period": "10/2025 – 12/2026",
+    "category": "ERP System",
+    "summary": "An internal ERP financial management system for Minya Governorate used to manage all governorate projects, including project accounts, general ledger, transactions, and real-time budget tracking.",
+    "details": "The system calculates instant budgets for each project and the overall budget for all projects. It includes dashboards and charts for trial balance, total accounts, available cash, and overall financial performance to support financial monitoring and decision-making.",
+    "features": [
+      "Project-based accounting",
+      "General ledger records",
+      "Financial transactions management",
+      "Real-time budget tracking per project",
+      "Overall budget tracking for all projects",
+      "Trial balance charts",
+      "Total accounts analytics",
+      "Available cash monitoring",
+      "Financial dashboards",
+      "Decision-support reports"
+    ],
+    "technologies": [
+      "Angular",
+      ".NET Web API",
+      "SQL Server",
+      "Charts",
+      "Dashboards",
+      "REST APIs"
+    ],
+    "groups": [
+      "ERP & Finance",
+      "Government"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular",
+        "Charts",
+        "Dashboards"
+      ],
+      "backend": [
+        ".NET Web API",
+        "SQL Server",
+        "REST APIs"
+      ]
+    },
+    "problem": "The governorate runs many projects at once and needs the budget of each one, and of all of them together, at any moment.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Angular dashboards",
+        "note": "Charts and reports"
+      },
+      {
+        "kind": "backend",
+        "label": ".NET Web API",
+        "note": "Accounts and transactions"
+      },
+      {
+        "kind": "rule",
+        "label": "Budget calculation",
+        "note": "Per project and overall"
+      },
+      {
+        "kind": "data",
+        "label": "SQL Server",
+        "note": "General ledger"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Financial core",
+        "points": [
+          "Project accounts, general ledger and financial transactions.",
+          ".NET Web API over SQL Server."
+        ]
+      },
+      {
+        "title": "Calculations",
+        "points": [
+          "Instant budget for each project.",
+          "Overall budget across all projects."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Dashboards",
+        "points": [
+          "Trial balance charts.",
+          "Total accounts and available cash.",
+          "Overall financial performance."
+        ]
+      },
+      {
+        "title": "Reports",
+        "points": [
+          "Decision-support reports for financial monitoring."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Accounting rules",
+        "points": [
+          "Accounting is project-based: each project has its own accounts and budget.",
+          "Budgets are tracked in real time, per project and overall."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Meniastic",
+    "type": "Web Application",
+    "period": "10/2025 – 10/2025",
+    "category": "Tourism Platform",
+    "summary": "A bilingual Arabic-English smart guide to Minya city’s landmarks, hotels, restaurants, and services.",
+    "details": "The platform helps visitors explore Minya through a simple interface, quick search, ratings, photos, prices, and an AI assistant for personalized itineraries.",
+    "features": [
+      "Bilingual Arabic-English interface",
+      "Landmarks guide",
+      "Hotels and restaurants sections",
+      "Services directory",
+      "Quick search",
+      "Ratings and photos",
+      "Prices display",
+      "AI assistant for itineraries"
+    ],
+    "technologies": [
+      "Angular",
+      "TypeScript",
+      "Bootstrap",
+      "REST APIs",
+      "AI Assistant"
+    ],
+    "groups": [
+      "AI-Integrated",
+      "Public & Freelance"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular",
+        "TypeScript",
+        "Bootstrap"
+      ],
+      "backend": [
+        "REST APIs",
+        "AI Assistant"
+      ]
+    },
+    "problem": "Visitors to Minya need landmarks, hotels, restaurants and services in one guide, in their own language.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Angular guide",
+        "note": "Arabic and English"
+      },
+      {
+        "kind": "backend",
+        "label": "REST APIs",
+        "note": "Places and services"
+      },
+      {
+        "kind": "service",
+        "label": "AI assistant",
+        "note": "Itineraries"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Services",
+        "points": [
+          "The interface reads its data through REST APIs.",
+          "An AI assistant produces personalized itineraries."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Visitor guide",
+        "points": [
+          "Bilingual Arabic-English interface.",
+          "Landmarks, hotels, restaurants and services directory.",
+          "Quick search."
+        ]
+      },
+      {
+        "title": "Decision help",
+        "points": [
+          "Ratings, photos and prices for places."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Personalization",
+        "points": [
+          "Itineraries are tailored to the visitor by the AI assistant."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Sight Paints",
+    "type": "Admin Dashboard / Web Application",
+    "period": "08/2025 – 10/2025",
+    "category": "Business Dashboard",
+    "summary": "An admin dashboard for a Saudi-based premium paint manufacturer offering interior and exterior coatings, full design services, and a 10-year painting guarantee.",
+    "details": "The dashboard and website were built as part of a team project. My role focused on UI development, API integration, and component-based architecture using Angular and PrimeNG.",
+    "features": [
+      "Admin dashboard",
+      "Product management",
+      "Category management",
+      "Branch management",
+      "Invoice management",
+      "Website content management",
+      "API integration",
+      "Component-based UI architecture"
+    ],
+    "technologies": [
+      "Angular",
+      "PrimeNG",
+      "TypeScript",
+      "REST APIs",
+      "SCSS"
+    ],
+    "groups": [
+      "Admin & Archiving"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular",
+        "PrimeNG",
+        "TypeScript",
+        "SCSS"
+      ],
+      "backend": [
+        "REST APIs"
+      ]
+    },
+    "problem": "A Saudi paint manufacturer needed one dashboard to run its catalog, branches, invoices and website content.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Angular + PrimeNG",
+        "note": "Component-based UI"
+      },
+      {
+        "kind": "backend",
+        "label": "REST APIs",
+        "note": "Integrated by the UI"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Integration",
+        "points": [
+          "The dashboard integrates with the project's REST APIs.",
+          "This was a team project. My role was the interface and API integration, not the server side."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "My role",
+        "points": [
+          "UI development with Angular and PrimeNG.",
+          "API integration.",
+          "Component-based architecture."
+        ]
+      },
+      {
+        "title": "Screens",
+        "points": [
+          "Products, categories, branches and invoices.",
+          "Website content management."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Managed records",
+        "points": [
+          "Products, categories, branches and invoices are each managed in their own section.",
+          "Website content is controlled from the same dashboard."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "IT Assets Management System",
+    "type": "Web Application",
+    "period": "08/2025 – 09/2025",
+    "category": "Admin System",
+    "summary": "A comprehensive system for managing and tracking technical assets.",
+    "details": "The system enables device registration, classification, ordering, allocation, transportation, and maintenance scheduling, with periodic alerts to enhance asset performance and reduce breakdowns.",
+    "features": [
+      "Device registration",
+      "Asset classification",
+      "Ordering management",
+      "Asset allocation tracking",
+      "Transportation tracking",
+      "Maintenance scheduling",
+      "Periodic alerts",
+      "Asset reports"
+    ],
+    "technologies": [
+      "Angular",
+      ".NET Web API",
+      "SQL Server",
+      "REST APIs"
+    ],
+    "groups": [
+      "Admin & Archiving"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular"
+      ],
+      "backend": [
+        ".NET Web API",
+        "SQL Server",
+        "REST APIs"
+      ]
+    },
+    "problem": "Technical assets need to be followed from registration to maintenance so that breakdowns are caught early.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Register",
+        "note": "Classify device"
+      },
+      {
+        "kind": "backend",
+        "label": "Order and allocate",
+        "note": "Assign asset"
+      },
+      {
+        "kind": "backend",
+        "label": "Transport",
+        "note": "Track movement"
+      },
+      {
+        "kind": "rule",
+        "label": "Maintain",
+        "note": "Periodic alerts"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Asset API",
+        "points": [
+          ".NET Web API and SQL Server.",
+          "Covers registration, classification, ordering, allocation and transportation."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Angular interface",
+        "points": [
+          "Device registration and classification.",
+          "Allocation and transportation tracking.",
+          "Asset reports."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Maintenance rules",
+        "points": [
+          "Maintenance is scheduled per asset.",
+          "Periodic alerts are raised to reduce breakdowns."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "MAGIC Archiving System",
+    "type": "Web Application",
+    "period": "05/2025 – 05/2025",
+    "category": "Archiving System",
+    "summary": "An integrated electronic archiving system designed to store and organize documents.",
+    "details": "The system supports file uploads, displays surveying and building data, and manages decisions, projects, correspondence, invoices, and other administrative records.",
+    "features": [
+      "Electronic document archiving",
+      "File uploads",
+      "Surveying data display",
+      "Building data display",
+      "Administrative decisions management",
+      "Projects records",
+      "Correspondence records",
+      "Invoices management"
+    ],
+    "technologies": [
+      "Angular",
+      ".NET Web API",
+      "SQL Server",
+      "File Uploads",
+      "REST APIs"
+    ],
+    "groups": [
+      "Government",
+      "Admin & Archiving"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular"
+      ],
+      "backend": [
+        ".NET Web API",
+        "SQL Server",
+        "File Uploads",
+        "REST APIs"
+      ]
+    },
+    "problem": "Decisions, correspondence, invoices and surveying data need one organized electronic archive.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Angular archive",
+        "note": "Browse and upload"
+      },
+      {
+        "kind": "backend",
+        "label": ".NET Web API",
+        "note": "File uploads"
+      },
+      {
+        "kind": "data",
+        "label": "SQL Server",
+        "note": "Records"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Archive API",
+        "points": [
+          ".NET Web API and SQL Server.",
+          "Handles file uploads."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Archive screens",
+        "points": [
+          "Document upload and organization.",
+          "Surveying and building data display."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Record types",
+        "points": [
+          "Decisions, projects, correspondence, invoices and other administrative records are managed separately."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Automated Applicant Testing System",
+    "type": "Web Application",
+    "period": "05/2025 – 05/2025",
+    "category": "Testing System",
+    "summary": "A web platform for automated applicant testing with dynamic test flow and result evaluation.",
+    "details": "The platform streamlines job applications by managing applicant tests, dynamic question flow, automated result evaluation, and result tracking.",
+    "features": [
+      "Applicant test management",
+      "Dynamic test flow",
+      "Automatic result evaluation",
+      "Result tracking",
+      "Admin dashboard",
+      "Application process support"
+    ],
+    "technologies": [
+      "Angular",
+      ".NET Web API",
+      "SQL Server",
+      "REST APIs"
+    ],
+    "groups": [
+      "Admin & Archiving"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular"
+      ],
+      "backend": [
+        ".NET Web API",
+        "SQL Server",
+        "REST APIs"
+      ]
+    },
+    "problem": "Testing job applicants by hand is slow. The platform runs the test and evaluates the result.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Applicant test",
+        "note": "Dynamic questions"
+      },
+      {
+        "kind": "backend",
+        "label": ".NET Web API",
+        "note": "Test flow"
+      },
+      {
+        "kind": "rule",
+        "label": "Evaluation",
+        "note": "Automatic"
+      },
+      {
+        "kind": "frontend",
+        "label": "Admin dashboard",
+        "note": "Result tracking"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Testing API",
+        "points": [
+          ".NET Web API and SQL Server.",
+          "Drives the question flow and evaluates results."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Applicant side",
+        "points": [
+          "Dynamic test flow."
+        ]
+      },
+      {
+        "title": "Admin side",
+        "points": [
+          "Dashboard for managing applicant tests and tracking results."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Evaluation rules",
+        "points": [
+          "Question flow is dynamic.",
+          "Results are evaluated automatically and kept for tracking."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Roads and Parking Mobile Application",
+    "type": "Mobile Application",
+    "period": "03/2025",
+    "category": "Mobile Application",
+    "summary": "A mobile application designed for the Roads and Parking Improvement Department to manage receipts and violations.",
+    "details": "The system includes a Flutter frontend, ASP.NET API backend, MVC Core Bootstrap dashboard, JWT authentication, Entity Framework Core, and Honeywell printer integration.",
+    "features": [
+      "Receipts management",
+      "Violations management",
+      "Flutter frontend",
+      "Admin dashboard",
+      "JWT authentication",
+      "Honeywell printer integration",
+      "API integration",
+      "Entity Framework Core"
+    ],
+    "technologies": [
+      "Flutter",
+      "ASP.NET API",
+      "MVC Core",
+      "Bootstrap",
+      "Entity Framework Core",
+      "JWT",
+      "Honeywell Printer"
+    ],
+    "groups": [
+      "Mobile & Desktop"
+    ],
+    "stack": {
+      "frontend": [
+        "Flutter",
+        "Bootstrap",
+        "Honeywell Printer"
+      ],
+      "backend": [
+        "ASP.NET API",
+        "MVC Core",
+        "Entity Framework Core",
+        "JWT"
+      ]
+    },
+    "problem": "The Roads and Parking Improvement Department needed receipts and violations managed from a mobile device.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Flutter app",
+        "note": "Receipts, violations"
+      },
+      {
+        "kind": "rule",
+        "label": "JWT",
+        "note": "Authentication"
+      },
+      {
+        "kind": "backend",
+        "label": "ASP.NET API",
+        "note": "EF Core"
+      },
+      {
+        "kind": "frontend",
+        "label": "MVC dashboard",
+        "note": "Administration"
+      }
+    ],
+    "backend": [
+      {
+        "title": "API",
+        "points": [
+          "ASP.NET API with Entity Framework Core.",
+          "JWT authentication."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Mobile app",
+        "points": [
+          "Flutter app for receipts and violations.",
+          "Honeywell printer integration."
+        ]
+      },
+      {
+        "title": "Dashboard",
+        "points": [
+          "MVC Core dashboard styled with Bootstrap."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Access and records",
+        "points": [
+          "Access is authenticated with JWT.",
+          "Receipts and violations are managed as separate records."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Archive System",
+    "type": "Web Application",
+    "period": "01/2025 – 01/2025",
+    "category": "Archiving System",
+    "summary": "An integrated electronic archiving system for storing and organizing documents for Minya Governorate.",
+    "details": "The system enables file uploads, viewing of surveying and building data, and management of decisions, projects, correspondence, invoices, and administrative services.",
+    "features": [
+      "Document archiving",
+      "File uploads",
+      "Surveying data management",
+      "Building data management",
+      "Decisions management",
+      "Projects management",
+      "Correspondence management",
+      "Invoices management",
+      "Administrative services support"
+    ],
+    "technologies": [
+      "Angular",
+      ".NET Web API",
+      "SQL Server",
+      "REST APIs"
+    ],
+    "groups": [
+      "Government",
+      "Admin & Archiving"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular"
+      ],
+      "backend": [
+        ".NET Web API",
+        "SQL Server",
+        "REST APIs"
+      ]
+    },
+    "problem": "Minya Governorate needed its documents stored and organized electronically.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Angular archive",
+        "note": "Browse and upload"
+      },
+      {
+        "kind": "backend",
+        "label": ".NET Web API",
+        "note": "Documents"
+      },
+      {
+        "kind": "data",
+        "label": "SQL Server",
+        "note": "Records"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Archive API",
+        "points": [
+          ".NET Web API and SQL Server.",
+          "Handles file uploads and administrative records."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Archive screens",
+        "points": [
+          "Document upload and organization.",
+          "Surveying and building data viewing.",
+          "Administrative services."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Record types",
+        "points": [
+          "Decisions, projects, correspondence and invoices are each managed as their own record type."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Shousha Poultry Stations ERP",
+    "type": "ERP System / Web Application",
+    "period": "12/2024 – 12/2024",
+    "category": "ERP System",
+    "summary": "A system for managing poultry station revenue, daily egg distribution, production, sales, requests, and employee records.",
+    "details": "The system manages core poultry station operations including income, production tracking, sales processes, medicine stock and usage, payments, and employee records.",
+    "features": [
+      "Revenue management",
+      "Daily egg distribution tracking",
+      "Production tracking",
+      "Sales tracking",
+      "Requests management",
+      "Medicine stock and usage",
+      "Payments management",
+      "Employee records"
+    ],
+    "technologies": [
+      "ASP.NET",
+      "SQL Server",
+      "Bootstrap",
+      "JavaScript",
+      "REST APIs"
+    ],
+    "groups": [
+      "ERP & Finance"
+    ],
+    "stack": {
+      "frontend": [
+        "Bootstrap",
+        "JavaScript"
+      ],
+      "backend": [
+        "ASP.NET",
+        "SQL Server",
+        "REST APIs"
+      ]
+    },
+    "problem": "Poultry stations produce and distribute every day. Income, stock, sales and staff need to be recorded together.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Bootstrap UI",
+        "note": "Daily entry"
+      },
+      {
+        "kind": "backend",
+        "label": "ASP.NET",
+        "note": "Station operations"
+      },
+      {
+        "kind": "data",
+        "label": "SQL Server",
+        "note": "Production and sales"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Operations",
+        "points": [
+          "ASP.NET with SQL Server.",
+          "Covers revenue, production, sales, requests, payments and employees."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Interface",
+        "points": [
+          "Bootstrap and JavaScript.",
+          "Screens for daily egg distribution, production and sales."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Tracked daily",
+        "points": [
+          "Egg distribution is tracked by day.",
+          "Medicine is tracked as both stock and usage."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Lilynight",
+    "type": "Multi Vendor Web Application",
+    "period": "09/2024 – 10/2024",
+    "category": "Freelance Project",
+    "summary": "A full event planning platform using ASP.NET Core MVC and Angular 18.",
+    "details": "The platform supports multi-vendor event planning with authentication, payment integration, email services, and vendor/customer workflows.",
+    "features": [
+      "Multi-vendor event planning",
+      "ASP.NET Core MVC backend",
+      "Angular frontend",
+      "SignalR integration",
+      "JWT authentication",
+      "SendGrid email integration",
+      "PayPal payment integration",
+      "Bootstrap 5 UI"
+    ],
+    "technologies": [
+      "ASP.NET Core MVC",
+      "Angular 18",
+      "SignalR",
+      "JWT",
+      "SendGrid",
+      "PayPal",
+      "Bootstrap 5"
+    ],
+    "link": "https://lilynight.vercel.app/",
+    "linkLabel": "Visit Website",
+    "groups": [
+      "Public & Freelance"
+    ],
+    "stack": {
+      "frontend": [
+        "Angular 18",
+        "Bootstrap 5"
+      ],
+      "backend": [
+        "ASP.NET Core MVC",
+        "SignalR",
+        "JWT",
+        "SendGrid",
+        "PayPal"
+      ]
+    },
+    "problem": "Planning an event means dealing with many vendors. The platform brings vendors and customers together.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Angular 18",
+        "note": "Vendor and customer"
+      },
+      {
+        "kind": "rule",
+        "label": "JWT",
+        "note": "Authentication"
+      },
+      {
+        "kind": "backend",
+        "label": "ASP.NET Core MVC",
+        "note": "SignalR"
+      },
+      {
+        "kind": "service",
+        "label": "PayPal, SendGrid",
+        "note": "Payment and email"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Server",
+        "points": [
+          "ASP.NET Core MVC backend.",
+          "SignalR integration."
+        ]
+      },
+      {
+        "title": "External services",
+        "points": [
+          "PayPal for payments.",
+          "SendGrid for email."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Angular client",
+        "points": [
+          "Built with Angular 18 and Bootstrap 5.",
+          "Separate vendor and customer workflows."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Access and roles",
+        "points": [
+          "JWT authentication.",
+          "Vendors and customers follow different workflows."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Trixx Café",
+    "type": "Desktop Application",
+    "period": "08/2024 – 08/2024",
+    "category": "Desktop Application",
+    "summary": "A C#.NET desktop application with admin and cashier roles for managing café operations.",
+    "details": "The application manages cashiers, workers, products, orders, payments, and wage calculations for café operations.",
+    "features": [
+      "Admin role",
+      "Cashier role",
+      "Workers management",
+      "Products management",
+      "Orders management",
+      "Payments tracking",
+      "Wage calculations"
+    ],
+    "technologies": [
+      "C#.NET",
+      "SQL Server",
+      "Desktop Application"
+    ],
+    "groups": [
+      "Mobile & Desktop"
+    ],
+    "stack": {
+      "frontend": [
+        "Desktop Application"
+      ],
+      "backend": [
+        "C#.NET",
+        "SQL Server"
+      ]
+    },
+    "problem": "A café needed orders, payments, products and wages handled in one desktop program.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Desktop app",
+        "note": "Admin or cashier"
+      },
+      {
+        "kind": "backend",
+        "label": "C#.NET",
+        "note": "Orders and wages"
+      },
+      {
+        "kind": "data",
+        "label": "SQL Server",
+        "note": "Café records"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Application logic",
+        "points": [
+          "C#.NET with SQL Server.",
+          "Covers cashiers, workers, products, orders and payments."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Desktop interface",
+        "points": [
+          "One application for both the admin and the cashier."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Roles and wages",
+        "points": [
+          "Two roles: admin and cashier.",
+          "Wages are calculated by the system."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "ElTanour Restaurant Management System",
+    "type": "Web Application",
+    "period": "04/2024 – 04/2024",
+    "category": "Freelance Project",
+    "summary": "A restaurant management system built using Bootstrap, PHP, HTML, JavaScript, and MySQL.",
+    "details": "The system supports online ordering, reservations, sales tracking, and a full admin dashboard for restaurant operations.",
+    "features": [
+      "Online ordering",
+      "Reservations management",
+      "Sales tracking",
+      "Admin dashboard",
+      "Menu management",
+      "Restaurant workflow support"
+    ],
+    "technologies": [
+      "PHP",
+      "MySQL",
+      "Bootstrap",
+      "HTML",
+      "JavaScript"
+    ],
+    "groups": [
+      "Public & Freelance"
+    ],
+    "stack": {
+      "frontend": [
+        "Bootstrap",
+        "HTML",
+        "JavaScript"
+      ],
+      "backend": [
+        "PHP",
+        "MySQL"
+      ]
+    },
+    "problem": "A restaurant needed online orders and reservations to reach the same place it tracks sales.",
+    "flow": [
+      {
+        "kind": "frontend",
+        "label": "Customer site",
+        "note": "Orders, reservations"
+      },
+      {
+        "kind": "backend",
+        "label": "PHP",
+        "note": "Restaurant workflow"
+      },
+      {
+        "kind": "data",
+        "label": "MySQL",
+        "note": "Menu and sales"
+      },
+      {
+        "kind": "frontend",
+        "label": "Admin dashboard",
+        "note": "Operations"
+      }
+    ],
+    "backend": [
+      {
+        "title": "Server",
+        "points": [
+          "PHP with MySQL.",
+          "Handles orders, reservations and sales tracking."
+        ]
+      }
+    ],
+    "frontend": [
+      {
+        "title": "Customer side",
+        "points": [
+          "Online ordering and reservations."
+        ]
+      },
+      {
+        "title": "Admin side",
+        "points": [
+          "Full dashboard with menu management."
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "title": "Operations",
+        "points": [
+          "Orders, reservations and sales are tracked from the admin dashboard."
+        ]
+      }
+    ]
+  }
 ]
